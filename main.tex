@@ -1,0 +1,323 @@
+\documentclass[9pt]{article}
+
+% =====================================================
+% Page & Text Density
+% =====================================================
+\usepackage[letterpaper,margin=0.65in]{geometry}
+\renewcommand\normalsize{%
+  \fontsize{12}{14}\selectfont
+}
+
+% =====================================================
+% Core Packages
+% =====================================================
+\usepackage{parskip}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{iftex}
+\usepackage{fancyhdr,lastpage}
+\usepackage{hyperref}
+\usepackage[most]{tcolorbox}
+
+\tcbset{
+  fyiBox/.style={
+    colback=Gray!10,    % light gray background
+    colframe=DeepBlue,  % frame color
+    coltitle=white,  % title text color
+    fonttitle=\bfseries,
+    boxrule=0.8pt,
+    arc=2pt,
+    left=6pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    enhanced,
+    sharp corners,
+  }
+}
+
+\graphicspath{{images/}}
+
+\hypersetup{
+  colorlinks=false,
+  pdfborder={0 0 0}
+}
+
+% =====================================================
+% Fonts
+% =====================================================
+\ifPDFTeX
+  \usepackage[sfdefault]{carlito}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Georgia}
+\fi
+
+% =====================================================
+% Colors
+% =====================================================
+\definecolor{DeepBlue}{RGB}{0,40,90}
+\definecolor{AccentGray}{gray}{0.25}
+
+% =====================================================
+% Document Metadata
+% =====================================================
+\newcommand{\CourseCode}{BIO 150}
+\newcommand{\CourseTitle}{Principles of Biology I}
+\newcommand{\Semester}{Thursday, January 22,2026}
+\newcommand{\Instructor}{}
+\newcommand{\DocumentType}{Lecture-Based Study Guide}
+
+% =====================================================
+% Headings
+% =====================================================
+\titleformat{\section}
+  {\Large\bfseries\color{DeepBlue}\raggedright}
+  {}
+  {0pt}
+  {}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{DeepBlue}\raggedright}
+  {}
+  {0pt}
+  {}
+
+\titlespacing*{\section}{0pt}{0.8em}{0.4em}
+\titlespacing*{\subsection}{0pt}{0.5em}{0.25em}
+
+% =====================================================
+% Lists
+% =====================================================
+\setlist[itemize]{itemsep=0.25em, topsep=0.25em}
+
+% =====================================================
+% Title Block
+% =====================================================
+\newcommand{\StudyTitle}[1]{%
+  {\LARGE\bfseries\color{DeepBlue} #1}\par
+  \vspace{0.3em}
+  {\normalsize\color{AccentGray}
+    \CourseCode\ --- \CourseTitle\ $\cdot$ \DocumentType\par \Semester\ }\par
+  \vspace{0.6em}
+  \hrule
+  \vspace{1em}
+}
+
+% =====================================================
+% Footer
+% =====================================================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{\CourseCode\ --- \Semester\quad\thepage}
+
+% =====================================================
+
+\begin{document}
+
+
+
+\StudyTitle{Chapter 3.1 — Carbon, Isomers, and Chirality}
+
+
+\section*{Big Picture: Why Carbon Matters}
+
+Life on Earth is carbon-based. Carbon atoms can form up to four covalent bonds, allowing the construction of chains, rings, and branched structures. This bonding flexibility enables an enormous diversity of molecules, which is essential for biological complexity and cellular function.
+
+\subsection*{Elemental Composition of the Human Body}
+
+Although many elements exist in nature, living organisms are built primarily from a small subset. In humans, approximately \textbf{96\% of body mass} is composed of just four elements — \textbf{oxygen (O), carbon (C), hydrogen (H), and nitrogen (N)}.
+
+The remaining elements—such as \textbf{calcium (Ca)}, \textbf{phosphorus (P)}, \textbf{potassium (K)}, \textbf{sulfur (S)}, \textbf{sodium (Na)}, \textbf{chlorine (Cl)}, \textbf{magnesium (Mg)}, \textbf{iron (Fe)}, and various \textbf{trace elements}—are essential for specific structural or functional roles but collectively account for only a small fraction of total body mass.
+
+
+\textbf{Carbon’s ability to bond with many of these elements makes it the central framework of biological molecules.}  
+Common elements found in biological molecules include carbon (C), hydrogen (H), oxygen (O), nitrogen (N), sulfur (S), and phosphorus (P).
+
+\subsection*{Hydrocarbons, Polarity, and Stored Energy}
+
+Hydrocarbons are molecules composed primarily of carbon and hydrogen. These molecules contain many C--H bonds and are typically \textbf{nonpolar}.
+
+A \textbf{nonpolar} molecule has an even distribution of electrons and lacks regions of partial positive or negative charge. As a result, nonpolar molecules do not interact strongly with water and are often described as hydrophobic.
+
+Hydrocarbons are also considered \textbf{reduced}. A reduced molecule is one in which carbon atoms are bonded mainly to hydrogen rather than to more electronegative elements such as oxygen or nitrogen. These C--H bonds store a large amount of potential chemical energy.
+
+\textbf{When reduced carbon is oxidized—such as during cellular respiration—energy is released.} For this reason, hydrocarbon-rich molecules make effective biological fuels.
+
+This principle extends beyond simple hydrocarbons:
+\begin{itemize}
+  \item \textbf{Lipids} contain long hydrocarbon chains and are the most energy-dense biological molecules.
+  \item \textbf{DNA and RNA} have carbon-based sugar backbones that provide structural stability.
+  \item \textbf{Proteins and carbohydrates} rely on carbon skeletons to position functional groups and store or transfer energy.
+\end{itemize}
+
+Carbon’s versatility allows organisms to build molecules that can store energy, form membranes, carry information, and catalyze reactions—all using the same elemental framework.
+
+\newpage
+\section*{Functional Groups: Structure Determines Function}
+
+Functional groups are specific clusters of atoms that attach to carbon skeletons. They determine a molecule’s chemical properties, reactivity, and biological behavior.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|l|c|p{4in}|}
+\hline
+\textbf{Functional Group} & \textbf{Chemical Group} & \textbf{Key Properties / Biological Role} \\
+\hline
+Hydroxyl & --OH & Polar; participates in hydrogen bonding; increases solubility in water \\
+\hline
+Carbonyl & C=O & Found in sugars; distinguishes aldehydes from ketones \\
+\hline
+Carboxyl & --COOH & Acidic; donates H$^+$ ions; common in amino acids and fatty acids \\
+\hline
+Amino & --NH$_2$ & Basic; accepts H$^+$ ions; found in amino acids \\
+\hline
+Sulfhydryl & --SH & Can form disulfide bonds; stabilizes protein structure \\
+\hline
+Phosphate & --PO$_4^{3-}$ & Negatively charged; involved in energy transfer and signaling (e.g., ATP) \\
+\hline
+Methyl & --CH$_3$ & Nonpolar; influences molecular shape and gene expression \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{The same carbon backbone can behave very differently depending on which functional group is attached.} This principle underlies much of biochemistry.
+
+\vspace{0.5cm}
+\hrule
+
+
+\section*{Isomers: Same Formula, Different Molecules}
+
+\subsection*{Isomers (General)}
+
+Isomers are molecules with the same molecular (or empirical) formula but different structures or spatial arrangements.
+
+
+\subsection*{Structural Isomers}
+
+Structural isomers share the same molecular formula but differ in how their atoms are connected within the carbon skeleton.
+
+\textbf{Key example:}  
+Glucose and fructose both have the molecular formula \textbf{C$_6$H$_{12}$O$_6$}, but their atoms are connected differently, resulting in distinct chemical properties.
+
+\begin{itemize}
+  \item Glucose: an aldehyde sugar. 
+  \item Fructose: a ketone sugar
+\end{itemize}
+
+\vspace{0.5cm}
+
+\begin{tcolorbox}[fyiBox, title=**FYI ONLY**]
+\begin{itemize}
+  \item \textbf{Aldehyde:} Carbonyl at the end of a carbon chain (–CHO)
+  \item \textbf{Ketone:} Carbonyl within the carbon chain (C=O between carbons)
+\end{itemize}
+\end{tcolorbox}
+
+\newpage
+\subsection*{Stereoisomers}
+
+Stereoisomers have the same molecular formula and the same carbon skeleton, but differ in the three-dimensional arrangement of their atoms.
+
+\textbf{Example:}  
+Glucose and galactose are both monosaccharides with the formula \textbf{C$_6$H$_{12}$O$_6$}, but they differ in the orientation of a single hydroxyl (–OH) group.
+
+
+\subsection*{Enantiomers}
+
+Enantiomers are a specific type of stereoisomer. They are mirror-image molecules that cannot be superimposed, much like left and right hands.
+
+\textbf{General example:}  
+Many amino acids share the same molecular formula but exist as two enantiomers. For example, the amino acid alanine has the formula \textbf{C$_3$H$_7$NO$_2$}, yet exists in two mirror-image forms.
+
+\vspace{0.5cm}
+\hrule
+\vspace{0.25cm}
+
+\section*{Chirality: Molecular ``Handedness''}
+
+\begin{wrapfigure}{r}{0.28\linewidth}
+  \vspace{-0.5em}
+  \fbox{\includegraphics[width=0.9\linewidth]{images/chirality.png}}
+  \vspace{-0.5em}
+\end{wrapfigure}
+
+A molecule is chiral if it contains a carbon atom bonded to four different groups. This carbon is called a chiral (or asymmetric) carbon.
+
+The term \emph{chiral} comes from the Greek word for hand. Chiral molecules exist as two enantiomers that are mirror images of each other but cannot be superimposed.
+
+
+\subsection*{Chirality and Polarized Light}
+
+Chiral molecules interact with plane-polarized light. Each enantiomer rotates polarized light in opposite directions.
+
+This property allows scientists to detect, identify, and separate enantiomers. Importantly, this behavior reflects the three-dimensional arrangement of atoms in the molecule, not differences in chemical composition.
+
+
+\subsection*{D and L Forms}
+
+The designations D and L describe stereochemical forms based on structural conventions. These labels do \textbf{not} simply mean right or left and are not interchangeable with the direction of optical rotation.
+
+Living systems exhibit a strong preference for specific enantiomers:
+\begin{itemize}
+  \item \textbf{D-sugars}, such as glucose (C$_6$H$_{12}$O$_6$)
+  \item \textbf{L-amino acids}, such as alanine (C$_3$H$_7$NO$_2$)
+\end{itemize}
+
+Although other forms exist, most are biologically inactive in typical organisms.
+
+\subsection*{Biological Importance of Chirality}
+
+Enzymes are highly shape-specific. Only the correct enantiomer fits properly into an enzyme’s active site. As a result, one enantiomer may be biologically active while the other has little or no effect.
+
+This stereochemical specificity is essential for metabolism, molecular recognition, and cellular function.
+
+\newpage
+\section*{Monomers, Polymers, and Chemical Reactions}
+
+Biological macromolecules are built from smaller molecular subunits through specific chemical reactions. Understanding how monomers and polymers relate to one another is essential for understanding metabolism and cellular structure.
+
+
+\subsection*{Monomers and Polymers}
+
+\textbf{Monomers} are small molecular subunits that serve as the building blocks of larger molecules. Examples include:
+\begin{itemize}
+  \item Glucose (monosaccharides)
+  \item Amino acids
+  \item Nucleotides
+\end{itemize}
+
+
+\textbf{Polymers} are large molecules composed of many repeating monomers linked together. Examples include polysaccharides, proteins, and nucleic acids.
+
+\vspace{0.5cm}
+
+\section*{Polymers are built with dehydration synthesis or hydrolytic reactions}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.75\linewidth]{images/dehydration_reaction.png}}
+\end{figure}
+
+
+Dehydration synthesis builds polymers by linking monomers together. During this reaction, a molecule of water is produced as a covalent bond forms between monomers.
+
+\textbf{Hydrolysis} is the reverse of dehydration synthesis. Water is used to break covalent bonds, separating polymers into their individual monomers. The suffix \emph{lysis} means to cut.
+
+\textbf{Hydrolysis} is fundamental to digestion, metabolism, and cellular recycling, allowing cells to access and reuse molecular building blocks.
+
+\vspace{1cm}
+\section{3.2 Carbohydrates}
+
+ We will begin in this sectin next time we meet for lecture. 
+
+\end{document}
